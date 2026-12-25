@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101a32">
+    <title>Attendify - Absensi Digital</title>
+    <link rel="stylesheet" href="./style.css">
+    <script src="./script.js" defer></script>
+</head>
+<body>
+
+<header class="topbar">
+    <a class="brand" href="#">
+        <span class="brand-icon">A</span>
+        <span>
+            <strong>ATTENDIFY</strong>
+            <small>SMART ATTENDANCE</small>
+        </span>
+    </a>
+    <span class="system-status">
+        <i></i> SYSTEM READY
+    </span>
+</header>
+
+<main class="container">
+
+    <section class="welcome">
+        <div>
+            <p class="eyebrow">ATTENDANCE MANAGEMENT</p>
+            <h1>Dashboard Absensi</h1>
+            <p class="welcome-text">
+                Kelola kehadiran dengan mudah, cepat, dan praktis.
+            </p>
+        </div>
+        <div class="welcome-date" id="headerDate">Memuat tanggal...</div>
+    </section>
+
+    <!-- STATISTIK -->
+    <section class="stats-grid">
+        <article class="stat-card">
+            <div class="stat-icon blue">▤</div>
+            <div>
+                <p>Total Kehadiran</p>
+                <h2 id="total">0</h2>
+                <small>Seluruh riwayat</small>
+            </div>
+        </article>
+
+        <article class="stat-card">
+            <div class="stat-icon green">✓</div>
+            <div>
+                <p>Kehadiran Hari Ini</p>
+                <h2 id="hariIni">0</h2>
+                <small>Catatan hari ini</small>
+            </div>
+        </article>
+    </section>
+
+    <!-- NAVIGASI -->
+    <nav class="navigation">
+        <button class="nav-btn active" data-page="absen">
+            <span>✎</span> Absensi
+        </button>
+        <button class="nav-btn" data-page="history">
+            <span>▤</span> History
+        </button>
+    </nav>
+
+    <!-- HALAMAN ABSENSI -->
+    <section id="absen" class="page active">
+        <div class="content-card attendance-card">
+            <div class="card-heading">
+                <div>
+                    <span class="eyebrow">NEW ATTENDANCE</span>
+                    <h2>Form Kehadiran</h2>
+                    <p>Masukkan nama lengkap untuk mencatat kehadiran.</p>
+                </div>
+                <div class="heading-icon">✦</div>
+            </div>
+
+            <form id="attendanceForm">
+                <label for="nama">Nama Lengkap</label>
+                <input
+                    type="text"
+                    id="nama"
+                    placeholder="Contoh: Budi Santoso"
+                    maxlength="100"
+                    autocomplete="name"
+                    required
+                >
+
+                <div class="clock-panel">
+                    <div class="clock-label">
+                        <span class="live-dot"></span>
+                        WAKTU SAAT INI
+                    </div>
+                    <div id="jam" class="clock-time">00:00:00</div>
+                    <div id="tanggal" class="clock-date">Memuat tanggal...</div>
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    <span>✓</span> SIMPAN KEHADIRAN
+                </button>
+
+                <div id="pesanAbsen" class="message" role="status"></div>
+            </form>
+        </div>
+
+        <div class="info-note">
+            <span>ⓘ</span>
+            <p>
+                Pastikan nama sudah benar. Waktu dan tanggal
+                akan dicatat secara otomatis ketika tombol ditekan.
+            </p>
+        </div>
+    </section>
+
+    <!-- HALAMAN HISTORY -->
+    <section id="history" class="page">
+        <div class="content-card">
+
+            <div class="card-heading">
+                <div>
+                    <span class="eyebrow">ATTENDANCE RECORDS</span>
+                    <h2>Riwayat Kehadiran</h2>
+                    <p>Cari, periksa, dan kelola data absensi.</p>
+                </div>
+                <div class="heading-icon">▤</div>
+            </div>
+
+            <!-- PENCARIAN -->
+            <div class="filter-panel">
+                <h3>Filter Data</h3>
+
+                <div class="filter-grid">
+                    <div class="field">
+                        <label for="cariNama">Cari Nama</label>
+                        <input
+                            type="search"
+                            id="cariNama"
+                            placeholder="Ketik nama..."
+                        >
+                    </div>
+
+                    <div class="field">
+                        <label for="dariTanggal">Dari Tanggal</label>
+                        <input type="date" id="dariTanggal">
+                    </div>
+
+                    <div class="field">
+                        <label for="sampaiTanggal">Sampai Tanggal</label>
+                        <input type="date" id="sampaiTanggal">
+                    </div>
+
+                    <div class="field">
+                        <label for="cariBulan">Pilih Bulan</label>
+                        <input type="month" id="cariBulan">
+                    </div>
+                </div>
+
+                <button type="button" class="reset-btn" id="resetFilter">
+                    ↻ Reset Filter
+                </button>
+            </div>
+
+            <!-- AKSI DATA -->
+            <div class="table-toolbar">
+                <label class="select-all">
+                    <input type="checkbox" id="pilihSemua">
+                    Pilih semua hasil
+                </label>
+
+                <div class="toolbar-actions">
+                    <button id="hapusTerpilih" class="delete-btn" type="button">
+                        Hapus Terpilih
+                    </button>
+                    <button id="hapusFilter" class="delete-filter-btn" type="button">
+                        Hapus Hasil Filter
+                    </button>
+                </div>
+            </div>
+
+            <!-- TABEL -->
+            <div class="table-scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Pilih</th>
+                            <th>No.</th>
+                            <th>Nama</th>
+                            <th>Tanggal</th>
+                            <th>Jam</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="isiHistory"></tbody>
+                </table>
+            </div>
+
+            <div class="table-footer">
+                <span id="jumlahData">0 data ditampilkan</span>
+                <span>Data tersimpan di browser</span>
+            </div>
+
+        </div>
+    </section>
+
+</main>
+
+<footer class="footer">
+    <strong>ATTENDIFY</strong>
+    <p>Digital Attendance Management System</p>
+    <small>© 2026 Attendify. All rights reserved.</small>
+</footer>
+
+</body>
+</html>
